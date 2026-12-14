@@ -8,11 +8,12 @@
   <ItemGroup>
     <PackageReference Include="Apache.Avro.File.Snappy" Version="1.12.2" />
     <PackageReference Include="CsvHelper" Version="34.1.0" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
     <PackageReference Include="Microsoft.Data.SqlClient" Version="8.0.0" />
     <PackageReference Include="MySqlConnector" Version="3.0.0" />
-    <PackageReference Include="System.CommandLine" Version="3.0.0" />
-    <PackageReference Include="Usa.Smart.CommandLine.Hosting" Version="3.1.0" />
-    <PackageReference Include="Usa.Smart.Data.Mapper" Version="3.0.0" />
+    <PackageReference Include="System.CommandLine" Version="3.0.1" />
+    <PackageReference Include="Usa.Smart.CommandLine.Hosting" Version="3.2.0" />
+    <PackageReference Include="Usa.Smart.Data.Mapper" Version="3.1.0" />
   </ItemGroup>
 
   <ItemGroup>
