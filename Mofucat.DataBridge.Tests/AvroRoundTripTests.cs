@@ -192,6 +192,30 @@ public class AvroRoundTripTests
     }
 
     //--------------------------------------------------------------------------------
+    // Disposed
+    //--------------------------------------------------------------------------------
+
+    [Fact]
+    public void TestAccessAfterDispose()
+    {
+        var schema = BuildSchema("Test", [("Id", Schema.Type.Int, false), ("Name", Schema.Type.String, false)]);
+        var record = new GenericRecord(schema);
+        record.Add("Id", 1);
+        record.Add("Name", "a");
+
+        using var stream = WriteAvro(schema, [record]);
+        var reader = new AvroDataReader(stream);
+        Assert.True(reader.Read());
+        reader.Dispose();
+
+        Assert.Equal(0, reader.FieldCount);
+        Assert.Throws<ArgumentOutOfRangeException>(() => reader.GetValue(0));
+        Assert.Throws<ArgumentOutOfRangeException>(() => reader.GetValue(1));
+        Assert.Throws<ArgumentOutOfRangeException>(() => reader.GetFieldType(1));
+        Assert.Equal(0, reader.GetValues(new object[2]));
+    }
+
+    //--------------------------------------------------------------------------------
     // ObjectDataReader → Avro write → AvroDataReader → MappingDataReader
     //--------------------------------------------------------------------------------
 

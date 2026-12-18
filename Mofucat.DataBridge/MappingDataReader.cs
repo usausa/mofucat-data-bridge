@@ -182,6 +182,7 @@ public sealed class MappingDataReader : IDataReader
 
     private void ReturnBuffers()
     {
+        fieldCount = 0;
         if (entries.Length > 0)
         {
             ArrayPool<Entry>.Shared.Return(entries, true);

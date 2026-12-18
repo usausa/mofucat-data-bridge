@@ -200,5 +200,25 @@ public class MappingDataReaderTests
         Assert.Equal("abc", reader.GetValue(0));
         Assert.Equal(3, reader.GetValue(1));
     }
+
+    [Fact]
+    public void TestAccessAfterDispose()
+    {
+        var content =
+            "Col1,Col2\n" +
+            "1,2";
+        using var csv = CsvReader.Create(new StringReader(content));
+        using var source = new CsvDataReader(csv);
+
+        var reader = new MappingDataReader(new MappingDataReaderOption(), source);
+        Assert.True(reader.Read());
+        reader.Dispose();
+
+        Assert.Equal(0, reader.FieldCount);
+        Assert.Throws<ArgumentOutOfRangeException>(() => reader.GetValue(0));
+        Assert.Throws<ArgumentOutOfRangeException>(() => reader.GetValue(1));
+        Assert.Throws<ArgumentOutOfRangeException>(() => reader.GetFieldType(1));
+        Assert.Equal(0, reader.GetValues(new object[2]));
+    }
 }
 #pragma warning restore IDE0230
